@@ -1,0 +1,44 @@
+﻿@model IEnumerable<SeminarioLojinha2.Models.Fabricantes>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Tabela de Fabricantes</h1>
+
+<p>
+    <a class="btn btn-success" asp-action="Create">Adicionar um Fabricante</a>
+    <form asp-controller="PdfControllerFabricantes" asp-action="GeneratePdf" method="get" style="display:inline;">
+        <button type="submit" class="btn btn-primary">Baixar PDF</button>
+    </form>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Nome)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Pais)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nome)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Pais)
+            </td>
+            <td>
+                    <a class="btn btn-secondary" asp-action="Edit" asp-route-id="@item.FabricaId">Editar</a> |
+                    <a class="btn btn-warning" asp-action="Details" asp-route-id="@item.FabricaId">Detalhes</a> |
+                    <a class="btn btn-danger" asp-action="Delete" asp-route-id="@item.FabricaId">Deletar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

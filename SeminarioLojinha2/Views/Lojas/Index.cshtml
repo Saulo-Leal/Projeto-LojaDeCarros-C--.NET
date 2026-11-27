@@ -1,0 +1,56 @@
+﻿@model IEnumerable<SeminarioLojinha2.Models.Lojas>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Tabela de Lojas</h1>
+
+<p>
+    <a class="btn btn-success" asp-action="Create">Adicionar uma Loja</a>
+    <form asp-controller="PdfControllerLojas" asp-action="GeneratePdf" method="get" style="display:inline;">
+        <button type="submit" class="btn btn-primary">Baixar PDF</button>
+    </form>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Nome)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CNPJ)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Cep)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Fone)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nome)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CNPJ)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Cep)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Fone)
+            </td>
+            <td>
+                <a class="btn btn-secondary"  asp-action="Edit" asp-route-id="@item.LojaId">Editar</a> |
+                <a class="btn btn-warning" asp-action="Details" asp-route-id="@item.LojaId">Detalhes</a> |
+                <a class="btn btn-danger" asp-action="Delete" asp-route-id="@item.LojaId">Deletar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

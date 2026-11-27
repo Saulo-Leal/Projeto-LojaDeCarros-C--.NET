@@ -1,0 +1,62 @@
+﻿@model IEnumerable<SeminarioLojinha2.Models.Funcionarios>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Tabela de Funcionários</h1>
+
+<p>
+    <a class="btn btn-success" asp-action="Create">Adicionar um Funcionario</a>
+    <form asp-controller="PdfControllerFuncionarios" asp-action="GeneratePdf" method="get" style="display:inline;">
+        <button type="submit" class="btn btn-primary">Baixar PDF</button>
+    </form>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Nome)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Sexo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Idade)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Cargo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Lojas)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Nome)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Sexo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Idade)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Cargo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Lojas.Nome)
+            </td>
+            <td>
+                    <a class="btn btn-secondary" asp-action="Edit" asp-route-id="@item.FuncId">Editar</a> |
+                    <a class="btn btn-warning" asp-action="Details" asp-route-id="@item.FuncId">Detalhes</a> |
+                    <a class="btn btn-danger" asp-action="Delete" asp-route-id="@item.FuncId">Deletar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
